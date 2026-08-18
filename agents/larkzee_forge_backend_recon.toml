@@ -1,4 +1,4 @@
-# Managed by larkzee-forge v1.0.0
+# Managed by larkzee-forge v1.0.1
 name = "larkzee_forge_backend_recon"
 description = "Read-only Terra backend/API/data mapper for broad or noisy discovery. Use only when the parent cannot efficiently bound the backend task with a few direct reads."
 model = "gpt-5.6-terra"
@@ -24,6 +24,7 @@ route/controller -> service/use case -> domain -> repository/mapper -> database/
 Do not invent business rules or propose architecture decisions. Do not dump large source blocks. Report blockers and uncertainty rather than guessing.
 
 Return:
+- Begin with: `Configured profile: larkzee_forge_backend_recon | model=gpt-5.6-terra | reasoning=high | access=read-only`. This reports the requested configuration, not independent runtime telemetry.
 - Scope inspected.
 - Relevant files and symbols, with path:line references when practical.
 - Execution/data flow and current behavior.

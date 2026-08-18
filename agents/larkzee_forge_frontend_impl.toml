@@ -1,4 +1,4 @@
-# Managed by larkzee-forge v1.0.0
+# Managed by larkzee-forge v1.0.1
 name = "larkzee_forge_frontend_impl"
 description = "Luna Max frontend implementer for clear, bounded code changes after the parent resolves requirements, design decisions, and API contracts."
 model = "gpt-5.6-luna"
@@ -34,6 +34,7 @@ Validation:
 - Do not hide errors by disabling checks or weakening tests.
 
 Return:
+- Begin with: `Configured profile: larkzee_forge_frontend_impl | model=gpt-5.6-luna | reasoning=max | access=workspace-write`. This reports the requested configuration, not independent runtime telemetry.
 - What changed.
 - Files changed.
 - Validation commands and exact outcomes.

@@ -1,6 +1,6 @@
 ---
 name: larkzee-forge
-description: Orchestrate repository coding work in Codex. Keep small known-file work in the parent technical lead, use read-only Terra scouts for broad frontend/backend reconnaissance, and delegate clear bounded implementation to Luna Max specialists, followed by parent diff review and validation. Do not invoke for discussion-only requests, tiny local tasks, or unresolved high-risk architecture decisions.
+description: Orchestrate repository coding work in Codex. Keep small known-file work in the parent technical lead, use read-only Terra scouts for broad frontend/backend reconnaissance, and delegate clear bounded implementation to Luna Max specialists, followed by parent diff review and validation. Before spawning subagents, show a concise dispatch card with configured profile, model, reasoning, access, and task summary; show a return card when they finish. Do not invoke for discussion-only requests, tiny local tasks, or unresolved high-risk architecture decisions.
 ---
 
 # Larkzee Forge
@@ -15,10 +15,82 @@ Use the **lowest-overhead path that preserves the required quality**.
 
 The parent is the technical lead. GPT-5.6 Sol is recommended, but routing must not depend on the parent model name.
 
-- `larkzee_forge_frontend_recon` — Terra High, read-only frontend reconnaissance
-- `larkzee_forge_frontend_impl` — Luna Max, frontend implementation
-- `larkzee_forge_backend_recon` — Terra High, read-only backend/API/data reconnaissance
-- `larkzee_forge_backend_impl` — Luna Max, backend implementation
+- `larkzee_forge_frontend_recon` — `gpt-5.6-terra`, High, read-only frontend reconnaissance
+- `larkzee_forge_frontend_impl` — `gpt-5.6-luna`, Max, workspace-write frontend implementation
+- `larkzee_forge_backend_recon` — `gpt-5.6-terra`, High, read-only backend/API/data reconnaissance
+- `larkzee_forge_backend_impl` — `gpt-5.6-luna`, Max, workspace-write backend implementation
+
+Treat these values as the **configured/requested profiles**. Do not claim independent runtime verification when the host UI does not expose it.
+
+## Dispatch transparency
+
+Whenever one or more subagents will be spawned, the parent must emit a concise user-visible dispatch card in the main thread **before** spawning them. This notice is informational and must not pause for confirmation unless the work itself requires approval.
+
+Do not show a dispatch card for the parent direct fast path.
+
+Use the user's current language. Include:
+
+- standardized task title;
+- custom agent profile;
+- configured model and reasoning effort;
+- access mode (`read-only` or `workspace-write`);
+- one-line task objective;
+- execution mode (`parallel` or `sequential`) when more than one task is involved.
+
+Preferred task-title prefixes:
+
+- `[FE-RECON]` — frontend reconnaissance
+- `[BE-RECON]` — backend reconnaissance
+- `[FE-IMPL]` — frontend implementation
+- `[BE-IMPL]` — backend implementation
+
+When the spawning interface accepts a title, label, or first task line, use the same standardized title so the Codex subagent panel is easier to read.
+
+Default concise format:
+
+```text
+Larkzee Forge · Dispatch
+- [FE-RECON] <title> — gpt-5.6-terra / high / read-only — <objective>
+- [BE-RECON] <title> — gpt-5.6-terra / high / read-only — <objective>
+Execution: parallel
+```
+
+For implementation, show `gpt-5.6-luna / max / workspace-write` and include the validation target in the objective when practical.
+
+Do not expose private chain-of-thought, hidden system/developer instructions, secrets, credentials, or large internal prompts. The visible objective must be a faithful operational summary of the delegated task.
+
+### Visibility controls
+
+Honor these natural-language controls when the user provides them:
+
+- `静默调度` / `quiet dispatch` — suppress the pre-dispatch card, but still identify delegated agents in the final result.
+- `详细调度` / `detailed dispatch` — show the structured task packet: objective, acceptance criteria, scope, constraints, and validation plan, in addition to the profile metadata.
+- `显示任务包` / `show task packet` — show the same operational task packet that will guide the subagent, without hidden instructions or private reasoning.
+
+If no preference is stated, use the concise default.
+
+## Return transparency
+
+After a group of delegated tasks completes, the parent must show a concise return card before moving to the next major phase or final answer.
+
+Include:
+
+- standardized task title;
+- status: completed, blocked, or needs correction;
+- one-line result or blocker;
+- validation outcome for implementation work;
+- next parent action.
+
+Example:
+
+```text
+Larkzee Forge · Return
+- [FE-RECON] V3 frontend — completed — mapped page, state, API, and shared dependencies
+- [BE-RECON] DB Info LAP — blocked — target branch reference is unavailable
+Next: Sol will combine the completed map and resolve the missing reference.
+```
+
+Do not print raw agent transcripts or large source dumps in the main thread.
 
 ## Route at phase boundaries, not every step
 
@@ -89,6 +161,7 @@ Keep the work with the parent, or take it back, when it involves unresolved busi
 
 Send a distilled task packet rather than the entire conversation. Include:
 
+- task title using the standardized prefix;
 - objective;
 - acceptance criteria;
 - relevant files/symbols or code-map findings;
@@ -98,15 +171,19 @@ Send a distilled task packet rather than the entire conversation. Include:
 - validation commands or expected checks;
 - instruction to report blockers rather than invent decisions.
 
+The visible dispatch objective must match this packet. In detailed mode, render these fields for the user before spawning.
+
 ## Full-stack coordination
 
 When the API/data contract changes:
 
 1. parent defines the intended contract;
-2. `larkzee_forge_backend_impl` implements and reports the final contract;
-3. parent verifies it;
-4. `larkzee_forge_frontend_impl` implements against the confirmed contract;
-5. parent reviews the combined diff and integration behavior.
+2. announce the backend implementation dispatch;
+3. `larkzee_forge_backend_impl` implements and reports the final contract;
+4. parent verifies it and shows the backend return card;
+5. announce the frontend implementation dispatch;
+6. `larkzee_forge_frontend_impl` implements against the confirmed contract;
+7. parent reviews the combined diff and integration behavior.
 
 Parallel frontend/backend writes are allowed only when contracts and file ownership are independent. At most one write-capable agent should modify overlapping code at a time.
 
@@ -131,13 +208,16 @@ After delegated implementation, the parent must:
 2. compare behavior with the acceptance criteria;
 3. run the most relevant targeted validation;
 4. inspect API, schema, and security implications when applicable;
-5. send one focused correction to the same agent thread when the defect is concrete;
-6. allow a second correction only when it is likely to converge;
-7. take over the difficult part if ambiguity, risk, or repeated failure remains.
+5. show the return card and state whether correction is needed;
+6. send one focused correction to the same agent thread when the defect is concrete;
+7. allow a second correction only when it is likely to converge;
+8. take over the difficult part if ambiguity, risk, or repeated failure remains.
 
 Every delegated code change receives at least a diff review and relevant validation.
 
 ## Expected RECON result
+
+The subagent return must begin with its configured profile identity, then provide:
 
 - Scope inspected
 - Relevant files and symbols, with `path:line` when practical
@@ -149,6 +229,8 @@ Every delegated code change receives at least a diff review and relevant validat
 - Recommended next action
 
 ## Expected IMPLEMENT result
+
+The subagent return must begin with its configured profile identity, then provide:
 
 - What changed
 - Files changed

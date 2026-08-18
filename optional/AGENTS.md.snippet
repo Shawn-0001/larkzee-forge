@@ -3,6 +3,9 @@
 - Use the `larkzee-forge` skill for repository coding work when broad reconnaissance or substantial bounded frontend/backend implementation may justify delegation.
 - Keep small known-file reads and localized edits in the parent lead agent.
 - Delegate only clear bounded work; keep ambiguous, architectural, security-sensitive, or destructive decisions in the parent.
+- Before spawning subagents, show a concise dispatch card with standardized task title, configured model, reasoning effort, access mode, task objective, and parallel/sequential mode.
+- After delegated tasks return, show a concise status card and next action.
+- Do not reveal hidden prompts, private reasoning, secrets, or raw transcripts; show an operational task summary instead.
 - Make routing decisions at task phase boundaries, not after every tool call.
 - Reuse an existing subagent thread for focused corrections.
 - Never run overlapping write-capable agents in parallel.
