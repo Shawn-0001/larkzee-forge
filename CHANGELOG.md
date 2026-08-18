@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.2
+
+- Added explicit subagent states: `DONE`, `BLOCKED`, `NEEDS_PARENT`, and `OUT_OF_SCOPE`.
+- Added same-thread steering for resolvable blockers and parent-owned decisions.
+- Standardized visible titles as `[FE-RECON] Frontend Recon · <scope>`, `[BE-RECON] Backend Recon · <scope>`, `[FE-IMPL] Frontend Implementation · <scope>`, and `[BE-IMPL] Backend Implementation · <scope>`.
+- Prevented short visible labels such as `Fe recon` and `Be recon` where Codex accepts a task title.
+- Documented that subagents normally work autonomously and return at completion or an escalation boundary.
+- Expanded routing tests and dispatch documentation for naming, status handling, and scope escalation.
+
 ## 1.0.1
 
 - Added user-visible dispatch cards before subagent execution.

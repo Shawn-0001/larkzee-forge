@@ -1,25 +1,23 @@
 # Larkzee Forge
 
-> A Sol-led multi-agent development workflow for Codex.
->
-> 让 **GPT-5.6 Sol** 负责理解需求、技术判断和最终验收；让 **Terra** 承担大范围只读侦察，让两个 **Luna Max** 分别完成前端和后端开发。
+> 面向 Codex 的 Sol 主导式多 Agent 开发工作流。
 
-## 它解决什么问题
+让 **GPT-5.6 Sol** 负责理解需求、技术判断和最终验收；让 **Terra** 承担大范围只读侦察，让两个 **Luna Max** 分别完成前端和后端开发。
 
-在大型项目中，主模型经常把大量时间花在扫描目录、追调用链和机械改代码上。Larkzee Forge 为 Codex 增加一套自动分工规则：
+## 工作方式
 
-- 少量明确文件或小改动：Sol 直接处理；
+- 少量明确文件、小改动：Sol 直接处理；
 - 范围不清、跨模块找代码：Terra 只读侦察；
-- 需求明确、工作量较大的前端开发：Luna Max 前端；
-- 需求明确、工作量较大的后端开发：Luna Max 后端；
-- 所有委派结果：回到 Sol 检查真实 diff、测试结果和最终质量。
+- 需求明确、工作量较大的前端开发：Luna Max Frontend；
+- 需求明确、工作量较大的后端开发：Luna Max Backend；
+- 所有委派结果：回到 Sol 检查真实 diff、测试结果和整体质量。
 
 ```text
 用户
   ↓
 GPT-5.6 Sol（技术负责人）
   ├─ 小任务 → Sol 直接完成
-  ├─ 大范围找代码 → Terra RECON
+  ├─ 大范围找代码 → Terra Recon
   ├─ 前端实现 → Luna Max Frontend
   └─ 后端实现 → Luna Max Backend
                          ↓
@@ -30,15 +28,17 @@ Larkzee Forge 不会为了使用 Agent 而使用 Agent。是否委派由 Sol 根
 
 ## 调度可视化
 
-启动子 Agent 前，主线程会显示一张简洁调度卡，标明：
+启动子 Agent 前，主线程和任务进度区会尽量使用完整角色名称：
 
 ```text
-[FE-RECON] V3 frontend
+[FE-RECON] Frontend Recon · V3 UI
 配置：gpt-5.6-terra / high / read-only
 任务：定位页面、数据流和依赖
 ```
 
-子 Agent 返回后还会显示完成、阻塞或需要修正的状态。默认只展示任务摘要，不展示隐藏推理或内部系统指令。
+其他角色分别显示 `[BE-RECON] Backend Recon`、`[FE-IMPL] Frontend Implementation` 和 `[BE-IMPL] Backend Implementation`，不再只显示 `Fe recon` / `Be recon`。Codex 客户端仍可能截断或改写侧栏标题，主线程调度卡会保留完整名称。
+
+子 Agent 通常会安静地执行命令，完成后一次性返回；这是正常工作方式。返回状态统一为 `DONE`、`BLOCKED`、`NEEDS_PARENT` 或 `OUT_OF_SCOPE`。需要 Sol 判断时会继续原子线程，不让子 Agent 自行扩大范围。
 
 需要更多信息时可在任务中写：
 
@@ -50,17 +50,15 @@ Larkzee Forge 不会为了使用 Agent 而使用 Agent。是否委派由 Sol 根
 
 ## 下载
 
-在 GitHub 仓库中任选一种方式：
+在 GitHub 仓库中：
 
-- 打开 **Releases**，下载最新版本压缩包；
+- 打开 **Releases** 下载最新压缩包；
 - 点击 **Code → Download ZIP**；
-- 点击 **Code → HTTPS** 复制仓库地址后，使用 `git clone` 克隆。
+- 或复制 HTTPS 地址后执行 `git clone`。
 
 ## 安装
 
 ### Windows
-
-在项目目录打开 PowerShell：
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
@@ -84,9 +82,7 @@ chmod +x install.sh
 
 ## 使用
 
-主对话建议选择 **GPT-5.6 Sol**；一般开发使用 High，复杂架构或疑难 Debug 使用 Max。之后按平时方式描述任务，不需要手工指定 Agent。
-
-例如：
+主对话建议选择 **GPT-5.6 Sol**。之后按平时方式描述任务，不需要手工指定 Agent。
 
 ```text
 先定位员工离职后组织、薪酬和权限没有同步的完整调用链，不要改代码。
@@ -96,19 +92,17 @@ chmod +x install.sh
 方案和接口已经确认。现在完成前后端开发，运行相关测试，并检查现有未提交改动。
 ```
 
-需要测试路由与调度显示时，可参考 [`docs/ROUTING_TESTS.md`](docs/ROUTING_TESTS.md)。
+需要验证自动路由时，参考 [`docs/ROUTING_TESTS.md`](docs/ROUTING_TESTS.md)。
 
 ## 更新
 
-通过 Git 安装：
+Git 安装：
 
 ```bash
 git pull
 ```
 
-然后重新运行 `install.ps1` 或 `install.sh`。安装脚本会备份现有同名配置后再更新。
-
-通过 ZIP 安装：下载最新版本、解压并重新运行安装脚本即可。
+然后重新运行 `install.ps1` 或 `install.sh`。通过 ZIP 安装时，下载新版本并重新运行安装脚本即可。安装脚本会先备份现有同名配置。
 
 ## 卸载
 
@@ -124,13 +118,13 @@ macOS / Linux：
 ./uninstall.sh
 ```
 
-卸载不会自动删除历史备份。
+历史备份不会自动删除。
 
 ## 注意
 
-- 调度卡显示的是 Custom Agent 的配置值；Codex UI 未提供独立运行时遥测时，不应把它理解为额外验证结果。
-- 子 Agent 会独立消耗模型使用量；本项目的目标是提高复杂开发任务的分工和上下文质量，并不保证每次都更省额度。
-- 隐式调用属于模型判断，不是固定程序分支；建议先在风险较低的项目中测试。
+- 调度卡显示的是 Custom Agent 配置值；Codex UI 未提供独立运行时遥测时，不代表额外完成了底层验证。
+- 子 Agent 会独立消耗模型使用量，本项目不保证每次都更省额度。
+- Codex 客户端可能截断或改写较长侧栏标题；主线程调度卡和返回卡会保留完整名称。
 - 写代码的 Agent 默认保护已有未提交改动，不自动 commit、push 或执行破坏性 Git 操作。
 
 ## License
