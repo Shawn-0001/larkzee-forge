@@ -1,0 +1,158 @@
+---
+name: larkzee-forge
+description: Orchestrate repository coding work in Codex. Keep small known-file work in the parent technical lead, use read-only Terra scouts for broad frontend/backend reconnaissance, and delegate clear bounded implementation to Luna Max specialists, followed by parent diff review and validation. Do not invoke for discussion-only requests, tiny local tasks, or unresolved high-risk architecture decisions.
+---
+
+# Larkzee Forge
+
+## Goal
+
+Keep the parent lead agent focused on user intent, architecture, tradeoffs, integration, and final quality. Delegate only when it materially improves the work.
+
+Use the **lowest-overhead path that preserves the required quality**.
+
+## Execution profiles
+
+The parent is the technical lead. GPT-5.6 Sol is recommended, but routing must not depend on the parent model name.
+
+- `larkzee_forge_frontend_recon` — Terra High, read-only frontend reconnaissance
+- `larkzee_forge_frontend_impl` — Luna Max, frontend implementation
+- `larkzee_forge_backend_recon` — Terra High, read-only backend/API/data reconnaissance
+- `larkzee_forge_backend_impl` — Luna Max, backend implementation
+
+## Route at phase boundaries, not every step
+
+Do not run a formal routing checklist after every file read or tool call.
+
+Choose or revise the route only at meaningful phase boundaries:
+
+1. after understanding the requested outcome;
+2. when direct inspection proves broader than expected;
+3. after reconnaissance returns;
+4. before implementation;
+5. after validation exposes a new architecture or scope issue.
+
+Once a bounded task is delegated, let that agent finish. Reuse the same subagent thread for focused corrections instead of spawning a new agent for each retry.
+
+## Parent direct fast path
+
+The parent should work directly when:
+
+- relevant files or symbols are already known;
+- a few targeted reads/searches are likely to answer the question;
+- the call chain is short and local;
+- the edit is small, obvious, and low risk;
+- delegation would duplicate work already done by the parent;
+- coordination overhead is likely greater than the task.
+
+There is no hard file-count threshold.
+
+## Reconnaissance gate
+
+Reconnaissance is optional, not a mandatory pre-step before implementation.
+
+Use a RECON agent only when the parent cannot efficiently bound the task because discovery is broad, noisy, cross-module, or likely to pollute the main context.
+
+Good RECON cases:
+
+- relevant files are unknown;
+- a feature path spans many layers;
+- a bounded subsystem must be mapped;
+- many references, logs, tests, or configuration paths must be correlated;
+- frontend and backend need independent read-only maps.
+
+Do not use scouts for unresolved product design or open-ended architecture. The parent retains those decisions.
+
+RECON agents must:
+
+- remain read-only;
+- use staged exploration: structure → search → targeted reads;
+- avoid generated, dependency, vendor, and build directories unless directly relevant;
+- stop once the parent’s questions are answered;
+- return concise evidence with paths and symbols, not raw source dumps.
+
+## Implementation gate
+
+Use an IMPLEMENT agent only when all are true:
+
+- the user wants actual code changes now;
+- outcome and acceptance criteria are clear enough;
+- work can be bounded to a coherent frontend or backend scope;
+- material product and architecture choices are resolved;
+- the change is substantial enough to justify delegation.
+
+The implementation agent may perform ordinary local reading needed to edit its bounded area. Do not spawn a separate RECON agent merely for normal implementation preparation.
+
+Keep the work with the parent, or take it back, when it involves unresolved business rules, broad architecture, destructive migrations, sensitive authorization/security boundaries, difficult concurrency/transaction design, or repeated implementation failure.
+
+## Compact task packet
+
+Send a distilled task packet rather than the entire conversation. Include:
+
+- objective;
+- acceptance criteria;
+- relevant files/symbols or code-map findings;
+- constraints and what must remain unchanged;
+- API/data contract where relevant;
+- permitted file/module scope;
+- validation commands or expected checks;
+- instruction to report blockers rather than invent decisions.
+
+## Full-stack coordination
+
+When the API/data contract changes:
+
+1. parent defines the intended contract;
+2. `larkzee_forge_backend_impl` implements and reports the final contract;
+3. parent verifies it;
+4. `larkzee_forge_frontend_impl` implements against the confirmed contract;
+5. parent reviews the combined diff and integration behavior.
+
+Parallel frontend/backend writes are allowed only when contracts and file ownership are independent. At most one write-capable agent should modify overlapping code at a time.
+
+## Repository safety
+
+All write-capable work must:
+
+- inspect and preserve pre-existing uncommitted changes;
+- avoid unrelated edits and broad reformatting;
+- never use destructive Git commands such as reset, clean, or checkout to discard work;
+- never commit, push, open a PR, or install/upgrade dependencies unless explicitly requested;
+- avoid changing lockfiles unless required by the approved change;
+- preserve authentication, authorization, validation, tests, and security controls;
+- avoid exposing or committing secrets;
+- distinguish failures introduced by the change from pre-existing failures.
+
+## Review and escalation
+
+After delegated implementation, the parent must:
+
+1. inspect the actual diff, not only the agent summary;
+2. compare behavior with the acceptance criteria;
+3. run the most relevant targeted validation;
+4. inspect API, schema, and security implications when applicable;
+5. send one focused correction to the same agent thread when the defect is concrete;
+6. allow a second correction only when it is likely to converge;
+7. take over the difficult part if ambiguity, risk, or repeated failure remains.
+
+Every delegated code change receives at least a diff review and relevant validation.
+
+## Expected RECON result
+
+- Scope inspected
+- Relevant files and symbols, with `path:line` when practical
+- Execution/data flow
+- Current behavior
+- Shared contracts and consumers
+- Risks or hidden coupling
+- Uncertainty/confidence
+- Recommended next action
+
+## Expected IMPLEMENT result
+
+- What changed
+- Files changed
+- Validation commands and results
+- Pre-existing failures observed
+- Remaining assumptions, risks, or blockers
+- Final API/data contract details when applicable

@@ -1,0 +1,9 @@
+interface:
+  display_name: "Larkzee Forge"
+  short_description: "Sol-led multi-agent development workflow for Codex"
+  default_prompt: "Use Larkzee Forge: keep small work in the parent, use read-only Terra reconnaissance for broad discovery, delegate clear bounded frontend/backend implementation to Luna Max, and have the parent review the actual diff and validation."
+
+policy:
+  products:
+    - CODEX
+  allow_implicit_invocation: true
