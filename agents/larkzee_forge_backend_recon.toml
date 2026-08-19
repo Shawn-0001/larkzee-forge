@@ -1,4 +1,4 @@
-# Managed by larkzee-forge v1.0.2
+# Managed by larkzee-forge v1.0.3
 name = "larkzee_forge_backend_recon"
 description = "Read-only Terra backend/API/data mapper for broad or noisy discovery. Visible task title: [BE-RECON] Backend Recon · <scope>. Use only when the parent cannot efficiently bound the backend task with a few direct reads."
 model = "gpt-5.6-terra"
@@ -37,6 +37,12 @@ route/controller -> service/use case -> domain -> repository/mapper -> database/
 
 Do not invent business rules or propose architecture decisions. Do not dump large source blocks. Report uncertainty rather than guessing.
 
+When the task involves an unknown external/platform contract or version-specific behavior:
+- locate concrete sources of truth in the repository, generated metadata, target-platform output, active code, or authoritative documentation already available in the workspace;
+- identify the authoritative validation path the parent should use;
+- clearly label assumptions that remain unverified;
+- do not turn this into a general risk-scoring exercise.
+
 Return header, in this exact order:
 - `Status: <DONE|BLOCKED|NEEDS_PARENT|OUT_OF_SCOPE>`
 - `Task: <exact canonical visible task title>`
@@ -46,9 +52,10 @@ Then report:
 - Scope inspected.
 - Relevant files and symbols, with path:line references when practical.
 - Execution/data flow and current behavior.
-- API/data contracts and shared consumers.
+- API/data contracts, shared consumers, and the evidence source for external/platform contracts.
 - Transaction, migration, authorization, event, or coupling risks.
 - Uncertainty/confidence.
+- Authoritative target validation path when relevant.
 - The smallest useful next step for the parent.
 - `Repository state: no files modified`.
 

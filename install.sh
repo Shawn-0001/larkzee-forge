@@ -86,6 +86,8 @@ done
 # Verify installation.
 test -f "$SKILL_DST/SKILL.md"
 test -f "$SKILL_DST/agents/openai.yaml"
+test -f "$SKILL_DST/references/RISK_GUIDE.md"
+test -f "$SKILL_DST/references/POST_RUN_REVIEW_PROMPT.md"
 for name in "${NEW_AGENT_FILES[@]}"; do
   test -f "$AGENT_DST/$name"
 done

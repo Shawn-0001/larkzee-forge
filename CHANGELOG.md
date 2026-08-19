@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.3
+
+- Added a lightweight, language-agnostic risk gate without adding new agents or a mechanical risk score.
+- Kept the four-agent architecture: Terra High for broad read-only reconnaissance and Luna Max for bounded frontend/backend implementation.
+- Added authoritative target-environment validation rules for compiler, runtime, platform, integration, migration, and E2E checks.
+- Added an independent-validation rule so implementation and validators cannot confirm the same unverified external-contract assumption.
+- Added optional risk examples for Java, .NET/C#, Python, JavaScript/TypeScript, SAP/ABAP, SQL, and database migrations without creating language-specific routing.
+- Added a built-in, read-only Post-run Assessment trigger and a reusable review prompt for evaluating Luna, Terra, Sol, errors, root causes, validation, and routing efficiency.
+- Added elevated-risk information to detailed dispatch while preserving the concise default flow.
+- Expanded routing tests for risk handling, target validation, evidence quality, and post-run reviews.
+
 ## 1.0.2
 
 - Added explicit subagent states: `DONE`, `BLOCKED`, `NEEDS_PARENT`, and `OUT_OF_SCOPE`.

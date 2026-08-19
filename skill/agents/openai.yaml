@@ -1,7 +1,7 @@
 interface:
   display_name: "Larkzee Forge"
-  short_description: "Visible Sol-led multi-agent workflow for Codex"
-  default_prompt: "Use Larkzee Forge: keep small work in the parent, use read-only Terra reconnaissance for broad discovery, delegate clear bounded frontend/backend implementation to Luna Max, use full visible titles such as [FE-RECON] Frontend Recon · <scope>, require DONE/BLOCKED/NEEDS_PARENT/OUT_OF_SCOPE returns, and have the parent review the actual diff and validation."
+  short_description: "Risk-aware Sol-led multi-agent workflow for Codex"
+  default_prompt: "Use Larkzee Forge: keep small work in the parent, use read-only Terra reconnaissance only for broad discovery, delegate clear bounded frontend/backend implementation to Luna Max, apply a lightweight language-agnostic risk gate, require authoritative target validation where available, use full visible task titles and DONE/BLOCKED/NEEDS_PARENT/OUT_OF_SCOPE returns, and let the parent review the actual diff. When asked, produce a read-only Forge post-run assessment."
 
 policy:
   products:

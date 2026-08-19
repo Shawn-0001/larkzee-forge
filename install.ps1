@@ -102,7 +102,9 @@ foreach ($Role in @("frontend", "backend")) {
 
 $Required = @(
     (Join-Path $SkillDst "SKILL.md"),
-    (Join-Path $SkillDst "agents\openai.yaml")
+    (Join-Path $SkillDst "agents\openai.yaml"),
+    (Join-Path $SkillDst "references\RISK_GUIDE.md"),
+    (Join-Path $SkillDst "references\POST_RUN_REVIEW_PROMPT.md")
 )
 $Required += @($NewAgentFiles | ForEach-Object { Join-Path $AgentDst $_ })
 

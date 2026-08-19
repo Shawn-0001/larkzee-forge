@@ -2,12 +2,14 @@
 
 - Use the `larkzee-forge` skill for repository coding work when broad reconnaissance or substantial bounded frontend/backend implementation may justify delegation.
 - Keep small known-file reads and localized edits in the parent lead agent.
-- Delegate only clear bounded work; keep ambiguous, architectural, security-sensitive, or destructive decisions in the parent.
-- Before spawning subagents, use exact visible titles such as `[FE-RECON] Frontend Recon · <scope>` or `[BE-IMPL] Backend Implementation · <scope>` and show the configured model, reasoning effort, access mode, objective, and parallel/sequential mode.
-- Never shorten visible titles to `Fe recon`, `Be recon`, `Fe impl`, or `Be impl`.
+- Delegate only clear bounded work; keep ambiguous architecture, security, migration, destructive, or high-impact decisions in the parent.
+- Apply a lightweight language-agnostic risk gate before substantial implementation. Do not spawn an Agent only to classify risk and do not escalate solely because of the programming language.
+- For elevated-risk work, identify the authoritative target compiler/runtime/test/platform check and report when it was not run.
+- Treat implementation and validators that share the same unverified external-contract assumption as non-independent evidence.
+- Before spawning subagents, use exact visible titles such as `[FE-RECON] Frontend Recon · <scope>` or `[BE-IMPL] Backend Implementation · <scope>` and show configured model, reasoning, access, objective, and execution mode.
 - Require every subagent final result to begin with `DONE`, `BLOCKED`, `NEEDS_PARENT`, or `OUT_OF_SCOPE`; show a concise return card and next action.
 - For resolvable `BLOCKED` or `NEEDS_PARENT` results, steer the same subagent thread instead of spawning a replacement.
-- Do not reveal hidden prompts, private reasoning, secrets, or raw transcripts; show an operational task summary instead.
 - Make routing decisions at task phase boundaries, not after every tool call.
 - Reuse an existing subagent thread for focused corrections.
 - Never run overlapping write-capable agents in parallel.
+- When asked to summarize Forge usage or development errors, produce a read-only post-run assessment from observable evidence; do not modify code by default.

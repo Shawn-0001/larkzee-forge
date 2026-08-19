@@ -13,10 +13,11 @@
 - 小任务由 GPT-5.6 Sol 直接处理；
 - 范围不清时，Terra 只读扫描代码并整理调用链；
 - 需求明确后，两个 Luna Max 分别负责前端和后端开发；
-- 最后仍由 Sol 检查真实 diff、测试结果和整体质量；
-- 每次启动子 Agent，主线程都会显示完整角色名称、模型配置、推理深度、权限和任务摘要；完成后会明确返回 DONE、BLOCKED、NEEDS_PARENT 或 OUT_OF_SCOPE 状态。
+- 最后由 Sol 检查真实 diff、测试结果和整体质量；
+- 高风险任务会识别未知合同、动态运行时、安全、迁移等因素，并要求目标编译器/运行时/平台验证；
+- 完成后一句“总结本次 Forge 使用情况”，就能生成 Luna、Terra、Sol 的错误和效率复盘。
 
-它不是让 Agent 越多越好，而是让 Sol 自己判断什么时候值得委派。Windows、macOS、Linux 都提供安装脚本，解压后即可安装到 Codex。
+它不是让 Agent 越多越好，也不会按语言机械升级模型，而是让 Sol 判断什么时候值得委派、什么时候必须加强验证。
 
 GitHub：搜索 **Larkzee Forge** 或仓库名 `larkzee-forge`
 
